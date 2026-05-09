@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Jogadores</title>
+  <link rel="stylesheet" href="base.css">
+</head>
+<body>
+  <!-- Tem duas telas, a principal para adição de jogadores e uma escondida para revelar tema -->
+  <div id="telaLobby">
+    
+    <h1>Adicionar Jogador</h1>
+    <!-- jogador escreve nome dos participantes -->
+    <input type="text" id="nomeJogador" placeholder="Digite o nome">
+    <button onclick="adicionarJogador()">Adicionar</button>
+    <!-- A lista dos jadores aparece aqui atraves do js -->
+    <div class="divisao-secao">
+      <h2>Lista de Jogadores:</h2>
+      <ul id="listaJogadores"></ul>
+    </div>
+
+    <!-- Os filtros de temas  -->
+    <div class="divisao-secao">
+      <h2>Temas:</h2>
+      <!-- js vai implementar os temas pelo id areaTemas -->
+      <div id="areaTemas" class="container-temas"></div>
+    </div>
+    <button onclick="iniciarJogo()">🎲Iniciar🎲</button>
+  </div>
+
+
+  
+  <div id="telaJogo" style="display: none;">
+    <h2 id="turnoJogador">A vez de: ??</h2>
+
+    <button id="btnVer" onclick="revelarPalavra()">Ver minha palavra</button>
+
+    <div id="revelacaoPalavra" style="display: none;">
+      <h3 id="textoTema">Tema: ???</h3>
+      <h1 id="textoPalavra">Palavra: ??</h1>
+
+      <button onclick="proximoJogador()">Passe o Celular</button>
+    </div>
+  </div>
+
+  <script src="dados.js"></script>
+  <script src="logica.js"></script>
+  
+</body>

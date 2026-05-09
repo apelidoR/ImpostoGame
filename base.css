@@ -1,0 +1,208 @@
+/* Paleta de Cores */
+:root {
+  --pricipal-escuro: rgb(24, 40, 66);
+  --principal-claro: rgb(36, 52, 78);
+  --destaque-verde: rgb(198, 235, 167);
+  --destaque-ciano: rgb(36, 204, 215);
+  --texto-branco: #ffffff;
+}
+
+/* super reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Corpo da página */
+body {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--pricipal-escuro);
+  color: var(--texto-branco);
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+  justify-content: flex-start;  
+  min-height: 100vh;
+  padding: 30px 20px;
+}
+
+/* Containers principais (Sem estilo de "cartão" agora) */
+#telaLobby, #telaJogo {
+  width: 100%;
+  max-width: 400px; /* Mantém um limite de largura para não esticar muito */
+  text-align: center;
+}
+
+/* Títulos */
+h1 {
+  color: var(--destaque-ciano);
+  margin-bottom: 20px;
+  font-size: 2rem;
+}
+
+h2 {
+  color: var(--destaque-verde);
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+}
+
+h3 {
+  color: var(--destaque-ciano);
+  margin-bottom: 10px;
+}
+
+/* Divisão de Camada (separando a adição da lista) */
+.divisao-secao {
+  margin-top: 35px;
+  padding-top: 25px;
+  border-top: 2px solid var(--principal-claro); /* Uma linha sutil separando as áreas */
+}
+
+/* Campo de Digitação */
+input[type="text"] {
+  width: 100%;
+  padding: 18px 15px;
+  border-radius: 12px; /* Bordas mais arredondadas */
+  border: 2px solid var(--principal-claro);
+  background-color: transparent;
+  color: var(--texto-branco);
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+/* Efeito ao clicar no input */
+input[type="text"]:focus {
+  border-color: var(--destaque-ciano);
+}
+
+input[type="text"]::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* Estilo Base dos Botões */
+button {
+  width: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  border: none;
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: transform 0.1s, opacity 0.2s;
+  margin-bottom: 10px;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+/* Botão de Adicionar */
+button[onclick="adicionarJogador()"] {
+  background-color: var(--destaque-ciano);
+  color: var(--pricipal-escuro);
+}
+
+/* Botão de Iniciar Jogo (Maior e com destaque extra) */
+button[onclick="iniciarJogo()"] {
+  background-color: var(--destaque-verde);
+  color: var(--pricipal-escuro);
+  margin-top: 10px;
+  box-shadow: 0 4px 15px rgba(198, 235, 167, 0.2); /* Brilho verde em volta */
+}
+
+/* Botões da Tela de Jogo */
+#btnVer, button[onclick="proximoJogador()"], button[onclick="location.reload()"] {
+  background-color: var(--destaque-ciano);
+  color: var(--pricipal-escuro);
+  margin-top: 20px;
+}
+
+/* Esconder o <hr> antigo, pois criamos uma divisão melhor */
+hr {
+  display: none;
+}
+
+/* =========================================
+   CAIXINHAS DESTACADAS DA LISTA (O SEGREDO AQUI)
+   ========================================= */
+#listaJogadores {
+  list-style: none;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px; /* Espaço entre as caixinhas */
+}
+
+/* Cada caixinha de jogador */
+#listaJogadores li {
+  background-color: var(--principal-claro); /* Usa o azul mais claro para destacar do fundo */
+  padding: 15px 20px;
+  border-radius: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.2rem;
+  font-weight: 600;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15); /* Sombra para dar profundidade */
+  border-left: 5px solid var(--destaque-ciano); /* Um detalhe charmoso na lateral */
+}
+
+/* Botão de excluir (O "X") */
+#listaJogadores li button {
+  width: auto;
+  padding: 8px 12px;
+  margin: 0;
+  background-color: rgba(255, 255, 255, 0.1); /* Fundo sutil */
+  color: var(--texto-branco);
+  font-size: 1rem;
+  border-radius: 8px;
+}
+
+/* =========================================
+   ELEMENTOS DA TELA DE JOGO
+   ========================================= */
+#turnoJogador {
+  font-size: 1.8rem;
+  margin-bottom: 30px;
+  color: var(--texto-branco);
+}
+
+#textoPalavra {
+  font-size: 2rem;
+  margin: 30px 0;
+  padding: 30px 15px;
+  background-color: var(--principal-claro);
+  border-radius: 16px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Para as tags de filtro de temas */
+.container-temas{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 20px;
+  justify-content: center;
+}
+
+.tag-tema{
+  width: auto;
+  padding: 9px 15px;
+  margin: 0;
+  border-radius: 18px;
+  font-size: 1.1rem;
+  background-color: var(--destaque-ciano);
+  color: var(--bg-escuro);
+  transition: all 0.3s ease;
+}
+
+.tag-tema.desativado{
+  background-color: transparent;
+  border: 2px solid var(--bg-claro);
+  color: rgba(255, 255, 255, 0.5);
+}

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Jogadores</title>
+  <style>
+    /* Paleta de Cores */
+:root {
+  --pricipal-escuro: rgb(24, 40, 66);
+  --principal-claro: rgb(36, 52, 78);
+  --destaque-verde: rgb(198, 235, 167);
+  --destaque-ciano: rgb(36, 204, 215);
+  --texto-branco: #ffffff;
+}
+
+/* super reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Corpo da página */
+body {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--pricipal-escuro);
+  color: var(--texto-branco);
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+  justify-content: flex-start;  
+  min-height: 100vh;
+  padding: 30px 20px;
+}
+
+/* Containers principais (Sem estilo de "cartão" agora) */
+#telaLobby, #telaJogo {
+  width: 100%;
+  max-width: 400px; /* Mantém um limite de largura para não esticar muito */
+  text-align: center;
+}
+
+/* Títulos */
+h1 {
+  color: var(--destaque-ciano);
+  margin-bottom: 20px;
+  font-size: 2rem;
+}
+
+h2 {
+  color: var(--destaque-verde);
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+}
+
+h3 {
+  color: var(--destaque-ciano);
+  margin-bottom: 10px;
+}
+
+/* Divisão de Camada (separando a adição da lista) */
+.divisao-secao {
+  margin-top: 35px;
+  padding-top: 25px;
+  border-top: 2px solid var(--principal-claro); /* Uma linha sutil separando as áreas */
+}
+
+/* Campo de Digitação */
+input[type="text"] {
+  width: 100%;
+  padding: 18px 15px;
+  border-radius: 12px; /* Bordas mais arredondadas */
+  border: 2px solid var(--principal-claro);
+  background-color: transparent;
+  color: var(--texto-branco);
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+/* Efeito ao clicar no input */
+input[type="text"]:focus {
+  border-color: var(--destaque-ciano);
+}
+
+input[type="text"]::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* Estilo Base dos Botões */
+button {
+  width: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  border: none;
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: transform 0.1s, opacity 0.2s;
+  margin-bottom: 10px;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+/* Botão de Adicionar */
+button[onclick="adicionarJogador()"] {
+  background-color: var(--destaque-ciano);
+  color: var(--pricipal-escuro);
+}
+
+/* Botão de Iniciar Jogo (Maior e com destaque extra) */
+button[onclick="iniciarJogo()"] {
+  background-color: var(--destaque-verde);
+  color: var(--pricipal-escuro);
+  margin-top: 10px;
+  box-shadow: 0 4px 15px rgba(198, 235, 167, 0.2); /* Brilho verde em volta */
+}
+
+/* Botões da Tela de Jogo */
+#btnVer, button[onclick="proximoJogador()"], button[onclick="location.reload()"] {
+  background-color: var(--destaque-ciano);
+  color: var(--pricipal-escuro);
+  margin-top: 20px;
+}
+
+/* Esconder o <hr> antigo, pois criamos uma divisão melhor */
+hr {
+  display: none;
+}
+
+/* =========================================
+   CAIXINHAS DESTACADAS DA LISTA (O SEGREDO AQUI)
+   ========================================= */
+#listaJogadores {
+  list-style: none;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px; /* Espaço entre as caixinhas */
+}
+
+/* Cada caixinha de jogador */
+#listaJogadores li {
+  background-color: var(--principal-claro); /* Usa o azul mais claro para destacar do fundo */
+  padding: 15px 20px;
+  border-radius: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.2rem;
+  font-weight: 600;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15); /* Sombra para dar profundidade */
+  border-left: 5px solid var(--destaque-ciano); /* Um detalhe charmoso na lateral */
+}
+
+/* Botão de excluir (O "X") */
+#listaJogadores li button {
+  width: auto;
+  padding: 8px 12px;
+  margin: 0;
+  background-color: rgba(255, 255, 255, 0.1); /* Fundo sutil */
+  color: var(--texto-branco);
+  font-size: 1rem;
+  border-radius: 8px;
+}
+
+/* =========================================
+   ELEMENTOS DA TELA DE JOGO
+   ========================================= */
+#turnoJogador {
+  font-size: 1.8rem;
+  margin-bottom: 30px;
+  color: var(--texto-branco);
+}
+
+#textoPalavra {
+  font-size: 2rem;
+  margin: 30px 0;
+  padding: 30px 15px;
+  background-color: var(--principal-claro);
+  border-radius: 16px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+  </style>
+</head>
+<body>
+  <!-- Tem duas telas, a principal para adição de jogadores e uma escondida para revelar tema -->
+  <div id="telaLobby">
+    <h1>Adicionar Jogador</h1>
+    <!-- jogador escreve nome dos participantes -->
+    <input type="text" id="nomeJogador" placeholder="Digite o nome">
+    <button onclick="adicionarJogador()">Adicionar</button>
+    <!-- A lista dos jadores aparece aqui atraves do js -->
+    <div class="divisao-secao">
+      <h2>Lista de Jogadores:</h2>
+      <ul id="listaJogadores"></ul>
+    </div>
+
+    <hr>
+    <button onclick="iniciarJogo()">🎲Iniciar🎲</button>
+  </div>
+
+  
+  <div id="telaJogo" style="display: none;">
+    <h2 id="turnoJogador">A vez de: ??</h2>
+
+    <button id="btnVer" onclick="revelarPalavra()">Ver minha palavra</button>
+
+    <div id="revelacaoPalavra" style="display: none;">
+      <h3 id="textoTema">Tema: ???</h3>
+      <h1 id="textoPalavra">Palavra: ??</h1>
+
+      <button onclick="proximoJogador()">Passe o Celular</button>
+    </div>
+  </div>
+
+  <script>
+    const listaPalavras = [
+    {
+    tema: "Animal",
+    palavras: ["cachorro", "gato", "elefante", "tigre", "girafa", "leão"]
+  },
+  {
+    tema: "Comida",
+    palavras: ["pizza", "hamburguer", "sushi", "macarrão", "feijoada", "bolo"]
+  },
+  {
+    tema: "Profissão",
+    palavras: ["médico", "engenheiro", "professor", "policial", "bombeiro", "programador"]
+  },
+  {
+    tema: "Objeto",
+    palavras: ["cadeira", "mesa", "celular", "computador", "garrafa", "relógio"]
+  },
+  {
+    tema: "Filme",
+    palavras: ["avatar", "titanic", "matrix", "gladiador", "inception", "interestelar"]
+  },
+  {
+    tema: "Lugar",
+    palavras: ["praia", "floresta", "deserto", "montanha", "cidade", "ilha"]
+  },
+  {
+    tema: "Esporte",
+    palavras: ["futebol", "basquete", "vôlei", "natação", "corrida", "tenis"]
+  },
+  {
+    tema: "Tecnologia",
+    palavras: ["internet", "software", "hardware", "inteligência artificial", "nuvem", "banco de dados"]
+  },
+  {
+    tema: "Super-herói",
+    palavras: ["batman", "superman", "homem-aranha", "hulk", "thor", "flash"]
+  },
+  {
+    tema: "Transporte",
+    palavras: ["carro", "moto", "avião", "ônibus", "bicicleta", "navio"]
+  }
+];
+
+// escolhendo qual tema e qual palavra vai sair
+const indiceTema  = Math.floor(Math.random()*listaPalavras.length);
+const temaEscolhido = listaPalavras[indiceTema]
+
+const indicePalavra = Math.floor(Math.random()*temaEscolhido.palavras.length);
+const palavraEscolhida = temaEscolhido.palavras[indicePalavra];
+
+console.log("Tema:", temaEscolhido.tema);
+console.log("palavra da rodada:", palavraEscolhida);
+
+
+
+// variaveis de controle
+let jogadorAtualIn = 0
+let impostor = null;
+
+
+// Carrega jogadores salvos
+let jogadores = JSON.parse(localStorage.getItem("jogadores")) || [];
+
+function salvar() {
+  localStorage.setItem("jogadores", JSON.stringify(jogadores));
+}
+
+function gerarId() {
+  return Date.now(); // simples e funciona bem por enquanto
+}
+
+function renderizar() {
+  const lista = document.getElementById("listaJogadores");
+  lista.innerHTML = "";
+
+  jogadores.forEach((jogador) => {
+    const li = document.createElement("li");
+
+    li.textContent = jogador.nome + " ";
+
+    // Botão de remover
+    const botao = document.createElement("button");
+    botao.textContent = "❌";
+
+    botao.onclick = () => removerJogador(jogador.id);
+
+    li.appendChild(botao);
+    lista.appendChild(li);
+  });
+}
+
+function adicionarJogador() {
+  const input = document.getElementById("nomeJogador");
+  const nome = input.value.trim();
+
+  if (nome === "") {
+    alert("Digite um nome!");
+    return;
+  }
+
+  const novoJogador = {
+    id: gerarId(),
+    nome: nome
+  };
+
+  jogadores.push(novoJogador);
+  salvar();
+  renderizar();
+
+  input.value = "";
+}
+
+function removerJogador(id) {
+  jogadores = jogadores.filter(j => j.id !== id);
+  salvar();
+  renderizar();
+}
+
+// Inicializa lista
+renderizar();
+
+// Para quando nos for inciar o jogadores, vamos sotear quem vai ser o impostor 
+function iniciarJogo(){
+    const indiceImpostor = Math.floor(Math.random() * jogadores.length);
+    impostor = jogadores[indiceImpostor];
+
+    // trocando qual tela vai aparecer(telaLobby --> telaJogo)
+    document.getElementById("telaLobby").style.display = "none";
+    document.getElementById("telaJogo").style.display = "block";
+
+    jogadorAtualIn = 0;
+    prepararVez()
+}
+
+function prepararVez(){
+  // vejo de quem é a vez, mostro na tela e ploto o botão de revlar
+  const jogadorVez =jogadores[jogadorAtualIn];
+  document.getElementById("turnoJogador").textContent = "A vez de: " + jogadorVez.nome;
+  document.getElementById("btnVer").style.display = "inline-block";
+  document.getElementById("revelacaoPalavra").style.display ="none";
+}
+
+function revelarPalavra(){
+  const jogadorVez =jogadores[jogadorAtualIn];
+  document.getElementById("btnVer").style.display = "none";
+  document.getElementById("revelacaoPalavra").style.display ="block";
+
+  // revelando temaEscolhido(todos podem ver)
+  document.getElementById("textoTema").textContent = "Tema: " + temaEscolhido.tema;
+
+  // revelando palavraEscolhida, menos para impostor 
+  if(jogadorVez.id === impostor.id){
+    document.getElementById("textoPalavra").textContent = "Você é o impostor 😈";
+    document.getElementById("textoPalavra").style.color = "red";
+  } else{
+    document.getElementById("textoPalavra").textContent = "Palavra secreta: " + palavraEscolhida;
+    document.getElementById("textoPalavra").style.color = "green";
+  }
+
+}
+
+function proximoJogador(){
+  jogadorAtualIn++;
+
+  if(jogadorAtualIn < jogadores.length){
+    prepararVez();
+  } else{
+    document.getElementById("telaJogo").innerHTML = `
+      <h2>Todos viram suas palavras!</h2>
+      <h1>Comecem as perguntas!</h1>
+      <button onclick="location.reload()">Nova Partida</button>
+    `;
+  }
+
+}
+  </script>
+  
+  
+</body>
